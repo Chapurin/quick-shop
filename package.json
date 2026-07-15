@@ -1,0 +1,73 @@
+{
+  "name": "quickshop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "ios-device": "expo run:ios --device",
+    "web": "expo start --web",
+    "test": "jest --watchAll",
+    "lint": "expo lint",
+    "tsc": "tsc --noEmit --skipLibCheck",
+    "clean": "git clean -xdf .expo node_modules",
+    "expo-doctor": "npx expo-doctor",
+    "expo-deps": "npx expo install --check",
+    "prebuild": "npx expo prebuild",
+    "android-dev": "eas build --profile preview --platform android",
+    "android-test": "eas build --profile test --platform android",
+    "android-prod": "eas build --profile production --platform android",
+    "android-dev-l": "eas build --profile preview --platform android --local",
+    "android-test-l": "eas build --profile test --platform android --local",
+    "android-prod-l": "eas build --profile production --platform android --local",
+    "ios-dev": "eas build --profile preview --platform ios",
+    "ios-test": "eas build --profile test --platform ios",
+    "ios-dev-l": "eas build --profile preview --platform ios --local",
+    "ios-test-l": "eas build --profile test --platform ios --local",
+    "ios-prod": "eas build --profile production --platform ios",
+    "ios-prod-l": "eas build --profile production --platform ios --local",
+    "submit": "eas submit --platform ios",
+    "adb-reverse": "adb reverse tcp:8081 tcp:8081"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~57.0.5",
+    "@expo/vector-icons": "^15.0.2",
+    "@shopify/flash-list": "2.0.2",
+    "@tanstack/react-query": "^5.101.2",
+    "expo": "^57.0.6",
+    "expo-constants": "~57.0.3",
+    "expo-font": "~57.0.0",
+    "expo-linking": "~57.0.3",
+    "expo-router": "~57.0.6",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.0",
+    "react-native-nitro-modules": "^0.36.1",
+    "react-native-paper": "^5.15.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "4.25.2",
+    "react-native-unistyles": "^3.3.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-native": "^0.73.0",
+    "babel-plugin-module-resolver": "^5.0.3",
+    "babel-preset-expo": "^57.0.2",
+    "eas-cli": "^21.0.1",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~57.0.0",
+    "jest": "~29.7.0",
+    "jest-expo": "~57.0.2",
+    "typescript": "~6.0.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.19.4"
+  },
+  "jest": {
+    "preset": "jest-expo"
+  }
+}
