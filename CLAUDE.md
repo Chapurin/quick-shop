@@ -23,10 +23,11 @@ shared → entities → features → widgets → pages → app
 
 ```
 src/
-  app/              # Expo Router layout files, провайдеры
+  app/              # провайдеры (QueryClient, ThemeProvider, PaperProvider)
+  pages/            # экраны: вся логика и разметка (catalog, order, order-success)
+  widgets/          # композитные блоки (product-list, cart-summary, order-options)
   features/         # бизнес-действия (submit-order, track-analytics)
   entities/         # доменные модели + UI (product, cart)
-  widgets/          # композитные блоки (product-list, cart-summary, order-options)
   shared/
     api/            # MockApiService, generateProducts, errors
     types/          # общие TypeScript-типы
@@ -34,17 +35,74 @@ src/
     lib/            # theme/ — единый источник цветов
 ```
 
+**Правило:** корневая папка `app/` (Expo Router) отвечает **только** за структуру навигации — маршруты, `Stack.Screen` опции (`title`, `presentation`, `headerShown` и т.п.) и монтирование провайдеров. Никакой бизнес-логики и разметки внутри `app/*.tsx` быть не должно — каждый файл-маршрут только реэкспортирует компонент страницы из `src/pages/*`:
+
+```ts
+// app/index.tsx
+export { CatalogPage as default } from '@pages/catalog'
+```
+
+Сама логика и UI экрана живут в `src/pages/<page>/ui/*.tsx`, провайдеры — в `src/app/providers/`.
+
 ## Навигация
 
 Expo Router с файловой структурой в `app/`:
 
 ```
 app/
-  _layout.tsx        # root Stack + провайдеры (QueryClient, PaperProvider, Unistyles init)
-  index.tsx          # каталог товаров
-  order.tsx          # оформление заказа (presentation: 'modal')
-  order-success.tsx  # успешный заказ (presentation: 'modal')
+  _layout.tsx        # root Stack (навигационные опции) + AppProviders из src/app/providers
+  index.tsx          # export { CatalogPage as default } from '@pages/catalog'
+  order.tsx          # export { OrderPage as default } from '@pages/order' (presentation: 'modal')
+  order-success.tsx  # export { OrderSuccessPage as default } from '@pages/order-success' (presentation: 'modal')
 ```
+
+## Структура компонента
+
+**Правило:** каждый компонент (в `entities/*/ui`, `widgets/*`, `features/*/ui`, `shared/ui`, `pages/*/ui`) — это папка с 4 файлами:
+
+```
+ComponentName/
+  index.ts          # реэкспорт наружу: компонент (+ типы, если нужны снаружи)
+  ComponentName.tsx  # только компонент: JSX и логика, импортирует styles и types
+  styles.ts          # StyleSheet.create((theme) => ({ ... }))
+  types.ts           # Props и локальные типы компонента
+```
+
+```ts
+// index.ts
+export { ComponentName } from './ComponentName'
+export type { ComponentNameProps } from './types'
+```
+
+```ts
+// types.ts
+export type ComponentNameProps = {
+  onPress: () => void
+}
+```
+
+```ts
+// styles.ts
+import { StyleSheet } from 'react-native-unistyles'
+
+export const styles = StyleSheet.create((theme) => ({
+  container: { flex: 1, backgroundColor: theme.colors.background },
+}))
+```
+
+```tsx
+// ComponentName.tsx
+import React from 'react'
+import { View } from 'react-native'
+import { styles } from './styles'
+import type { ComponentNameProps } from './types'
+
+export function ComponentName({ onPress }: ComponentNameProps) {
+  return <View style={styles.container} />
+}
+```
+
+Все новые компоненты создавать по этой структуре. Компонент без пропсов может не создавать `types.ts`.
 
 ## Стилизация
 
@@ -100,6 +158,8 @@ type OrderError =
 - Компоненты Paper импортируются напрямую в `entities/*/ui/` и `widgets/*/` — без обёрток
 - Кастомные компоненты — обязательно через `StyleSheet` из `react-native-unistyles`
 - `features/` и `entities/` не импортируют друг друга горизонтально
+- Новый компонент — папка из 4 файлов (`index.ts`, `ComponentName.tsx`, `styles.ts`, `types.ts`), см. «Структура компонента»
+- Коммиты — Conventional Commits (`<type>(<scope>): <description>`), см. «Коммиты»
 
 ## Коммиты
 
