@@ -1,3 +1,5 @@
+import { MD3LightTheme } from 'react-native-paper'
+
 // Single source of truth for both Paper and Unistyles
 export const palette = {
   primary: '#4CAF50',
@@ -18,6 +20,7 @@ export const palette = {
 
 export const paperTheme = {
   colors: {
+    ...MD3LightTheme.colors,
     primary: palette.primary,
     secondary: palette.secondary,
     background: palette.background,
