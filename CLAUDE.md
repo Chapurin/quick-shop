@@ -234,3 +234,9 @@ npm run tsc    # TypeScript проверка
 npx expo prebuild          # генерация ios/ и android/ директорий
 npx expo run:ios           # сборка и запуск на симуляторе
 ```
+
+## Git-хуки
+
+[Husky](https://typicode.github.io/husky/) — хуки лежат в `.husky/`, ставятся автоматически через `npm install` (`prepare` скрипт).
+
+- **`pre-push`** — `npm run tsc && npm run lint` (проверка типов и линт перед пушем)
