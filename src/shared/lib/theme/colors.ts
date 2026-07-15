@@ -1,7 +1,7 @@
-import { MD3LightTheme } from 'react-native-paper'
+import { MD3DarkTheme, MD3LightTheme } from 'react-native-paper'
 
 // Single source of truth for both Paper and Unistyles
-export const palette = {
+export const lightPalette = {
   primary: '#4CAF50',
   primaryDark: '#388E3C',
   primaryLight: '#C8E6C9',
@@ -18,20 +18,42 @@ export const palette = {
   badge: '#FF5252',
 }
 
-export const paperTheme = {
-  colors: {
-    ...MD3LightTheme.colors,
-    primary: palette.primary,
-    secondary: palette.secondary,
-    background: palette.background,
-    surface: palette.surface,
-    error: palette.error,
-    onPrimary: '#FFFFFF',
-    onSecondary: '#FFFFFF',
-    onBackground: palette.text,
-    onSurface: palette.text,
-    onError: '#FFFFFF',
-    surfaceVariant: '#EEEEEE',
-    outline: palette.border,
-  },
+export const darkPalette = {
+  primary: '#66BB6A',
+  primaryDark: '#43A047',
+  primaryLight: '#2E7D32',
+  secondary: '#FF8A65',
+  background: '#121212',
+  surface: '#1E1E1E',
+  error: '#EF5350',
+  warning: '#FFA726',
+  success: '#66BB6A',
+  text: '#EEEEEE',
+  textSecondary: '#AAAAAA',
+  border: '#333333',
+  disabled: '#555555',
+  badge: '#FF5252',
 }
+
+function toPaperTheme(base: typeof MD3LightTheme, palette: typeof lightPalette) {
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: palette.primary,
+      secondary: palette.secondary,
+      background: palette.background,
+      surface: palette.surface,
+      error: palette.error,
+      onPrimary: '#FFFFFF',
+      onSecondary: '#FFFFFF',
+      onBackground: palette.text,
+      onSurface: palette.text,
+      onError: '#FFFFFF',
+      outline: palette.border,
+    },
+  }
+}
+
+export const paperLightTheme = toPaperTheme(MD3LightTheme, lightPalette)
+export const paperDarkTheme = toPaperTheme(MD3DarkTheme, darkPalette)

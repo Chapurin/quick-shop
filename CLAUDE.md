@@ -44,6 +44,8 @@ export { CatalogPage as default } from '@screens/catalog'
 
 Сама логика и UI экрана живут в `src/screens/<screen>/ui/*.tsx`, провайдеры — в `src/app/providers/`.
 
+**Важно:** Expo Router по умолчанию считает корнем роутинга `src/app`, если такая папка существует (даже при наличии настоящего `app/` в корне проекта) — из-за FSD-слоя `src/app/providers` это ломает автогенерацию типов маршрутов. Поэтому в `app.json` явно зафиксирован корень: `expo.extra.router.root = "./app"`. Не удалять это поле.
+
 ## Навигация
 
 Expo Router с файловой структурой в `app/`:
@@ -110,7 +112,7 @@ export function ComponentName({ onPress }: ComponentNameProps) {
 
 **Правило:** Paper компоненты (Snackbar, Checkbox, Dialog, Badge) используются напрямую. Всё кастомное — через Unistyles v3.
 
-Unistyles инициализируется один раз в `app/_layout.tsx` через импорт `src/shared/lib/theme/unistyles.ts`. Единый источник цветов — `shared/lib/theme/colors.ts`.
+Unistyles инициализируется один раз в `src/app/providers/AppProviders.tsx` через импорт `src/shared/lib/theme/unistyles.ts`. Единый источник цветов — `shared/lib/theme/colors.ts`.
 
 ```ts
 // Unistyles v3 API
@@ -125,6 +127,10 @@ const { theme } = useUnistyles()
 ```
 
 Babel-плагин `react-native-unistyles/plugin` подключён в `babel.config.js`.
+
+### Тёмная тема
+
+Зарегистрированы обе темы Unistyles — `light` и `dark` (ключи `lightPalette`/`darkPalette` в `colors.ts`), переключение автоматическое: `settings: { adaptiveThemes: true }` в `unistyles.ts` следует системной теме устройства. `Paper` не умеет слушать Unistyles сам, поэтому `AppProviders` реактивно выбирает `paperLightTheme`/`paperDarkTheme` по `rt.themeName` из `useUnistyles()` и передаёт как `theme` в `PaperProvider`. Кастомные стили ничего не знают о режиме — `theme.colors.*` в `StyleSheet.create` всегда указывает на активную палитру.
 
 ## Моки и ошибки
 

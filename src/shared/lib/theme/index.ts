@@ -1,3 +1,2 @@
-export { palette, paperTheme } from './colors'
-export { ThemeProvider, useAppTheme } from './ThemeContext'
+export { lightPalette, darkPalette, paperLightTheme, paperDarkTheme } from './colors'
 export type { AppTheme } from './unistyles'
