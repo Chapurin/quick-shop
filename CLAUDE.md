@@ -76,10 +76,12 @@ export type { ComponentNameProps } from './types'
 
 ```ts
 // types.ts
-export type ComponentNameProps = {
+export type ComponentNameProps = Readonly<{
   onPress: () => void
-}
+}>
 ```
+
+**Правило:** пропсы — `readonly` через utility type `Readonly<{ ... }>`.
 
 ```ts
 // styles.ts

@@ -1,11 +1,11 @@
 import React from 'react'
 import { View } from 'react-native'
-import { StyleSheet } from 'react-native-unistyles'
 import { Badge } from 'react-native-paper'
 import { Stack } from 'expo-router'
 import { ProductList } from '@widgets/product-list'
 import { CartSummary } from '@widgets/cart-summary'
 import { useCartStore } from '@entities/cart'
+import { styles } from './styles'
 
 export function CatalogPage() {
   const itemCount = useCartStore((s) => s.itemCount())
@@ -26,8 +26,3 @@ export function CatalogPage() {
     </View>
   )
 }
-
-const styles = StyleSheet.create((theme) => ({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  badge: { marginRight: theme.spacing.md, backgroundColor: theme.colors.badge },
-}))

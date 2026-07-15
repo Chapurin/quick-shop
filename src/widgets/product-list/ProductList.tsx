@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react'
 import { View } from 'react-native'
 import { ActivityIndicator, Snackbar } from 'react-native-paper'
-import { StyleSheet } from 'react-native-unistyles'
 import { FlashList } from '@shopify/flash-list'
 import { useProducts, ProductCard } from '@entities/product'
 import { useCartStore } from '@entities/cart'
 import { useTrackCart } from '@features/track-analytics'
 import { Product } from '@shared/types'
+import { styles } from './styles'
 
 export function ProductList() {
   const { data: products, isLoading } = useProducts()
@@ -73,9 +73,3 @@ export function ProductList() {
     </>
   )
 }
-
-const styles = StyleSheet.create((theme) => ({
-  centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  list: { paddingVertical: theme.spacing.sm, paddingBottom: 80 },
-  snackbar: { backgroundColor: theme.colors.warning },
-}))

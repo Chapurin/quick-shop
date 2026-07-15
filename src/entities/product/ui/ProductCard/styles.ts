@@ -1,0 +1,62 @@
+import { StyleSheet } from 'react-native-unistyles'
+
+export const styles = StyleSheet.create((theme) => ({
+  card: {
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.md,
+    marginHorizontal: theme.spacing.md,
+    marginVertical: theme.spacing.xs,
+    flexDirection: 'row',
+    overflow: 'hidden',
+    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 3,
+  },
+  image: { width: 88, height: 88 },
+  info: {
+    flex: 1,
+    padding: theme.spacing.sm,
+    justifyContent: 'space-between',
+  },
+  name: { color: theme.colors.text, fontWeight: '500' },
+  category: { color: theme.colors.textSecondary },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  price: { color: theme.colors.text, fontWeight: '700' },
+  addBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addBtnText: { color: '#fff', fontSize: 20, lineHeight: 22, fontWeight: '600' },
+  counter: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  counterBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  counterBtnText: {
+    color: theme.colors.primaryDark,
+    fontSize: 18,
+    lineHeight: 20,
+    fontWeight: '600',
+  },
+  counterValue: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: theme.colors.text,
+    minWidth: 20,
+    textAlign: 'center',
+  },
+}))

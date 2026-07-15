@@ -1,15 +1,11 @@
 import React from 'react'
 import { View, Pressable } from 'react-native'
 import { Checkbox, Text } from 'react-native-paper'
-import { StyleSheet } from 'react-native-unistyles'
 import { ORDER_OPTIONS } from '@shared/api'
+import { styles } from './styles'
+import type { OrderOptionsProps } from './types'
 
-interface Props {
-  selectedIds: string[]
-  onChange: (ids: string[]) => void
-}
-
-export function OrderOptions({ selectedIds, onChange }: Props) {
+export function OrderOptions({ selectedIds, onChange }: OrderOptionsProps) {
   const toggle = (id: string) => {
     onChange(
       selectedIds.includes(id)
@@ -40,11 +36,3 @@ export function OrderOptions({ selectedIds, onChange }: Props) {
     </View>
   )
 }
-
-const styles = StyleSheet.create((theme) => ({
-  container: { gap: theme.spacing.xs },
-  title: { fontWeight: '700', marginBottom: theme.spacing.xs, color: theme.colors.text },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: theme.spacing.xs, gap: theme.spacing.sm },
-  labelGroup: { flex: 1 },
-  description: { color: theme.colors.textSecondary },
-}))

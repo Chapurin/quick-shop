@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { Button, Dialog, Portal, Text, Divider } from 'react-native-paper'
-import { StyleSheet } from 'react-native-unistyles'
 import { useCartStore } from '@entities/cart'
 import { OrderOptions } from '@widgets/order-options'
 import { useSubmitOrder } from '@features/submit-order'
 import { isOrderError } from '@shared/api'
 import { MIN_ORDER_AMOUNT } from '@shared/types'
 import { useRouter } from 'expo-router'
+import { styles } from './styles'
 
 export function OrderPage() {
   const router = useRouter()
@@ -107,28 +107,3 @@ export function OrderPage() {
     </>
   )
 }
-
-const styles = StyleSheet.create((theme) => ({
-  scroll: { flex: 1, backgroundColor: theme.colors.background },
-  content: { padding: theme.spacing.md, paddingBottom: 100, gap: theme.spacing.sm },
-  sectionTitle: { fontWeight: '700', marginBottom: theme.spacing.sm },
-  itemRow: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
-  itemName: { flex: 1, color: theme.colors.text },
-  itemQty: { color: theme.colors.textSecondary, minWidth: 30, textAlign: 'right' },
-  itemTotal: { fontWeight: '600', minWidth: 70, textAlign: 'right' },
-  divider: { marginVertical: theme.spacing.sm },
-  totalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  totalAmount: { fontWeight: '700', color: theme.colors.primary },
-  footer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    padding: theme.spacing.md,
-    backgroundColor: theme.colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: theme.colors.border,
-  },
-  submitBtn: { borderRadius: theme.radius.md },
-  submitBtnContent: { paddingVertical: theme.spacing.xs },
-}))
