@@ -15,8 +15,8 @@
       "@widgets/*": [
         "./src/widgets/*"
       ],
-      "@pages/*": [
-        "./src/pages/*"
+      "@screens/*": [
+        "./src/screens/*"
       ],
       "@app/*": [
         "./src/app/*"

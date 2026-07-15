@@ -7,7 +7,7 @@ import { paperTheme, ThemeProvider } from '@shared/lib/theme'
 
 const queryClient = new QueryClient()
 
-export function AppProviders({ children }: { children: React.ReactNode }) {
+export function AppProviders({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
@@ -16,7 +16,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
           settings={{
             icon: (props) => (
               <MaterialCommunityIcons
-                name={props.name as any}
+                name={props.name}
                 color={props.color}
                 size={props.size}
               />

@@ -18,13 +18,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Feature-Sliced Design (FSD). Направление импортов строго снизу вверх:
 
 ```
-shared → entities → features → widgets → pages → app
+shared → entities → features → widgets → screens → app
 ```
 
 ```
 src/
   app/              # провайдеры (QueryClient, ThemeProvider, PaperProvider)
-  pages/            # экраны: вся логика и разметка (catalog, order, order-success)
+  screens/          # экраны: вся логика и разметка (catalog, order, order-success)
   widgets/          # композитные блоки (product-list, cart-summary, order-options)
   features/         # бизнес-действия (submit-order, track-analytics)
   entities/         # доменные модели + UI (product, cart)
@@ -35,14 +35,14 @@ src/
     lib/            # theme/ — единый источник цветов
 ```
 
-**Правило:** корневая папка `app/` (Expo Router) отвечает **только** за структуру навигации — маршруты, `Stack.Screen` опции (`title`, `presentation`, `headerShown` и т.п.) и монтирование провайдеров. Никакой бизнес-логики и разметки внутри `app/*.tsx` быть не должно — каждый файл-маршрут только реэкспортирует компонент страницы из `src/pages/*`:
+**Правило:** корневая папка `app/` (Expo Router) отвечает **только** за структуру навигации — маршруты, `Stack.Screen` опции (`title`, `presentation`, `headerShown` и т.п.) и монтирование провайдеров. Никакой бизнес-логики и разметки внутри `app/*.tsx` быть не должно — каждый файл-маршрут только реэкспортирует компонент экрана из `src/screens/*`:
 
 ```ts
 // app/index.tsx
-export { CatalogPage as default } from '@pages/catalog'
+export { CatalogPage as default } from '@screens/catalog'
 ```
 
-Сама логика и UI экрана живут в `src/pages/<page>/ui/*.tsx`, провайдеры — в `src/app/providers/`.
+Сама логика и UI экрана живут в `src/screens/<screen>/ui/*.tsx`, провайдеры — в `src/app/providers/`.
 
 ## Навигация
 
@@ -51,14 +51,14 @@ Expo Router с файловой структурой в `app/`:
 ```
 app/
   _layout.tsx        # root Stack (навигационные опции) + AppProviders из src/app/providers
-  index.tsx          # export { CatalogPage as default } from '@pages/catalog'
-  order.tsx          # export { OrderPage as default } from '@pages/order' (presentation: 'modal')
-  order-success.tsx  # export { OrderSuccessPage as default } from '@pages/order-success' (presentation: 'modal')
+  index.tsx          # export { CatalogPage as default } from '@screens/catalog'
+  order.tsx          # export { OrderPage as default } from '@screens/order' (presentation: 'modal')
+  order-success.tsx  # export { OrderSuccessPage as default } from '@screens/order-success' (presentation: 'modal')
 ```
 
 ## Структура компонента
 
-**Правило:** каждый компонент (в `entities/*/ui`, `widgets/*`, `features/*/ui`, `shared/ui`, `pages/*/ui`) — это папка с 4 файлами:
+**Правило:** каждый компонент (в `entities/*/ui`, `widgets/*`, `features/*/ui`, `shared/ui`, `screens/*/ui`) — это папка с 4 файлами:
 
 ```
 ComponentName/

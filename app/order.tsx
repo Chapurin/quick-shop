@@ -1,1 +1,1 @@
-export { OrderPage as default } from '@pages/order'
+export { OrderPage as default } from '@screens/order'

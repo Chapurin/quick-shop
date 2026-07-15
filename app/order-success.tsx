@@ -1,1 +1,1 @@
-export { OrderSuccessPage as default } from '@pages/order-success'
+export { OrderSuccessPage as default } from '@screens/order-success'

@@ -18,7 +18,7 @@ module.exports = function (api) {
             '@entities': './src/entities',
             '@features': './src/features',
             '@widgets': './src/widgets',
-            '@pages': './src/pages',
+            '@screens': './src/screens',
             '@app': './src/app',
           },
         },
