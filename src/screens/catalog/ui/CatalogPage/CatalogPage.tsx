@@ -4,7 +4,7 @@ import { Stack } from 'expo-router'
 import { ProductList } from '@widgets/product-list'
 import { CartSummary } from '@widgets/cart-summary'
 import { useCartStore } from '@entities/cart'
-import { CartBadge } from '../CartBadge'
+import { CartBadge } from './ui/CartBadge'
 import { styles } from './styles'
 
 export function CatalogPage() {
