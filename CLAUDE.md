@@ -23,8 +23,10 @@ shared → entities → features → widgets → screens → app
 
 ```
 src/
-  app/              # провайдеры (QueryClient, ThemeProvider, PaperProvider)
-  screens/          # экраны: вся логика и разметка (catalog, order, order-success)
+  app/
+    providers/      # AppProviders: QueryClient, ThemeProvider, PaperProvider
+    router/          # файлы-маршруты Expo Router (см. «Навигация»)
+  screens/          # экраны: вся логика и разметка (catalog, cart, order, order-success, profile)
     catalog/
       index.ts             # публичный API слайса
       ui/
@@ -32,45 +34,43 @@ src/
           index.ts
           CatalogPage.tsx
           styles.ts
-          ui/               # приватные саб-компоненты, видны только CatalogPage
-            CartBadge/
-              index.ts
-              CartBadge.tsx
-              styles.ts
-              types.ts
-  widgets/          # композитные блоки (product-list, cart-summary, order-options)
+  widgets/          # композитные блоки (product-list, cart-list, cart-summary, category-filter, order-options)
   features/         # бизнес-действия (submit-order, track-analytics)
   entities/         # доменные модели + UI (product, cart)
   shared/
     api/            # MockApiService, generateProducts, errors
     types/          # общие TypeScript-типы
-    ui/             # кастомные компоненты через Unistyles
+    ui/             # кастомные компоненты через Unistyles (в т.ч. TabBarIcons — иконки для таб-навигации)
     lib/            # theme/ — единый источник цветов
 ```
 
-Приватный саб-компонент (`CartBadge`) вложен внутрь папки того компонента, который его единственный использует (`CatalogPage`), а не лежит рядом с ним на одном уровне — подробнее в «Структура компонента».
-
-**Правило:** корневая папка `app/` (Expo Router) отвечает **только** за структуру навигации — маршруты, `Stack.Screen` опции (`title`, `presentation`, `headerShown` и т.п.) и монтирование провайдеров. Никакой бизнес-логики и разметки внутри `app/*.tsx` быть не должно — каждый файл-маршрут только реэкспортирует компонент экрана из `src/screens/*`:
+**Правило:** папка `src/app/router/` (Expo Router) отвечает **только** за структуру навигации — маршруты, `Tabs.Screen`/`Stack.Screen` опции (`title`, `presentation`, `headerShown` и т.п.) и монтирование провайдеров. Никакой бизнес-логики и разметки внутри её файлов быть не должно — каждый файл-маршрут только реэкспортирует компонент экрана из `src/screens/*`:
 
 ```ts
-// app/index.tsx
+// src/app/router/index.tsx
 export { CatalogPage as default } from '@screens/catalog'
 ```
 
 Сама логика и UI экрана живут в `src/screens/<screen>/ui/*.tsx`, провайдеры — в `src/app/providers/`.
 
-**Важно:** Expo Router по умолчанию считает корнем роутинга `src/app`, если такая папка существует (даже при наличии настоящего `app/` в корне проекта) — из-за FSD-слоя `src/app/providers` это ломает автогенерацию типов маршрутов. Поэтому в `app.json` явно зафиксирован корень: `expo.extra.router.root = "./app"`. Не удалять это поле.
+**Важно:** Expo Router по умолчанию ищет маршруты в `app/` в корне проекта или в `src/app`, если такая папка существует. Чтобы указать нестандартный путь `src/app/router` (а не просто `src/app`, который занят провайдерами), корень явно зафиксирован в `app.json`: `expo.extra.router.root = "./src/app/router"`. Не удалять и не менять это поле без обновления фактического расположения файлов-маршрутов.
+
+**Важно:** `src/app/router/` сканируется Expo Router как дерево маршрутов целиком — **любой** `.ts`/`.tsx`-файл внутри неё (даже с `_` в начале имени файла или папки) становится роутом; исключения есть только для суффиксов `+api`/`+html`/`+middleware`/`+native-intent`. Поэтому никакие вспомогательные файлы (хелперы, рендер-пропсы для иконок и т.п.) внутри `src/app/router/` не хранить — только настоящие роуты и `_layout.tsx`.
 
 ## Навигация
 
-Expo Router с файловой структурой в `app/`:
+Expo Router с файловой структурой в `src/app/router/`:
 
 ```
-app/
-  _layout.tsx        # root Stack (навигационные опции) + AppProviders из src/app/providers
-  index.tsx          # export { CatalogPage as default } from '@screens/catalog'
-  order.tsx          # export { OrderPage as default } from '@screens/order' (presentation: 'modal')
-  order-success.tsx  # export { OrderSuccessPage as default } from '@screens/order-success' (presentation: 'modal')
+src/app/router/
+  _layout.tsx         # root Tabs (Каталог / Корзина / Профиль) + AppProviders из src/app/providers
+  index.tsx           # export { CatalogPage as default } from '@screens/catalog'
+  profile.tsx         # export { ProfilePage as default } from '@screens/profile'
+  cart/
+    _layout.tsx         # вложенный Stack: список корзины → оформление → success
+    index.tsx            # export { CartPage as default } from '@screens/cart'
+    checkout.tsx           # export { OrderPage as default } from '@screens/order'
+    success.tsx             # export { OrderSuccessPage as default } from '@screens/order-success' (headerShown: false, gestureEnabled: false)
 ```
 
 ## Структура компонента

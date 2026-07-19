@@ -38,7 +38,7 @@
     },
     "extra": {
       "router": {
-        "root": "./app"
+        "root": "./src/app/router"
       }
     }
   }
