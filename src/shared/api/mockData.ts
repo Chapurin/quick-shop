@@ -147,6 +147,10 @@ const PRODUCT_TEMPLATES: ProductTemplate[] = [
   { name: 'Томаты в с/с',       category: 'Консервы',            unit: 'шт', basePrice: 85  },
 ]
 
+// ── Категории ────────────────────────────────────────────────────
+
+export const CATEGORIES: string[] = [...new Set(PRODUCT_TEMPLATES.map((t) => t.category))]
+
 // ── Генератор ────────────────────────────────────────────────────
 //
 // Комбинирует шаблоны × бренды → 1000+ уникальных позиций.

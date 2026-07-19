@@ -26,7 +26,10 @@ export function OrderSuccessPage() {
       <Button
         mode="contained"
         style={styles.btn}
-        onPress={() => router.dismissAll()}
+        onPress={() => {
+          router.dismissTo('/cart')
+          router.navigate('/')
+        }}
       >
         Вернуться в каталог
       </Button>

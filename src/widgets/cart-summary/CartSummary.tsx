@@ -7,8 +7,11 @@ import { useRouter } from 'expo-router'
 import { styles } from './styles'
 
 function getItemsSuffix(itemCount: number) {
-  if (itemCount === 1) return ''
-  if (itemCount < 5) return 'а'
+  const mod100 = itemCount % 100
+  const mod10 = itemCount % 10
+  if (mod100 >= 11 && mod100 <= 14) return 'ов'
+  if (mod10 === 1) return ''
+  if (mod10 >= 2 && mod10 <= 4) return 'а'
   return 'ов'
 }
 
@@ -39,7 +42,7 @@ export function CartSummary() {
       <Button
         mode="contained"
         disabled={!canOrder}
-        onPress={() => router.push('/order')}
+        onPress={() => router.push('/cart/checkout')}
         style={styles.btn}
       >
         Оформить заказ

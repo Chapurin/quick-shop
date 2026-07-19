@@ -26,7 +26,7 @@ export function OrderPage() {
       {
         onSuccess: (result) => {
           clearCart()
-          router.replace({ pathname: '/order-success', params: { orderId: result.orderId } })
+          router.replace({ pathname: '/cart/success', params: { orderId: result.orderId } })
         },
         onError: (err) => {
           if (isOrderError(err)) {

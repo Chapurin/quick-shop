@@ -1,25 +1,26 @@
-import React, { useCallback } from 'react'
+import React, { useState } from 'react'
 import { View } from 'react-native'
-import { Stack } from 'expo-router'
+import { Searchbar } from 'react-native-paper'
 import { ProductList } from '@widgets/product-list'
 import { CartSummary } from '@widgets/cart-summary'
-import { useCartStore } from '@entities/cart'
-import { CartBadge } from './ui/CartBadge'
+import { CategoryFilter } from '@widgets/category-filter'
+import { CATEGORIES } from '@shared/api'
 import { styles } from './styles'
 
 export function CatalogPage() {
-  const itemCount = useCartStore((s) => s.itemCount())
-  const renderCartBadge = useCallback(() => <CartBadge itemCount={itemCount} />, [itemCount])
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<string | null>(null)
 
   return (
     <View style={styles.container}>
-      <Stack.Screen
-        options={{
-          title: 'QuickShop',
-          headerRight: renderCartBadge,
-        }}
+      <Searchbar
+        placeholder="Поиск товаров"
+        value={query}
+        onChangeText={setQuery}
+        style={styles.search}
       />
-      <ProductList />
+      <CategoryFilter categories={CATEGORIES} selected={category} onSelect={setCategory} />
+      <ProductList category={category} query={query} />
       <CartSummary />
     </View>
   )

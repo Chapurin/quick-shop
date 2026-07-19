@@ -1,0 +1,45 @@
+import { StyleSheet } from 'react-native-unistyles'
+
+export const styles = StyleSheet.create((theme) => ({
+  card: {
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.md,
+    marginHorizontal: theme.spacing.md,
+    marginVertical: theme.spacing.xs,
+    flexDirection: 'row',
+    alignItems: 'center',
+    overflow: 'hidden',
+    elevation: 1,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 3,
+  },
+  image: { width: 72, height: 72, borderRadius: theme.radius.sm, margin: theme.spacing.sm },
+  info: { flex: 1, gap: theme.spacing.xs },
+  name: { color: theme.colors.text, fontWeight: '500' },
+  total: { color: theme.colors.primary, fontWeight: '700' },
+  actions: { alignItems: 'center', paddingRight: theme.spacing.sm, gap: theme.spacing.xs },
+  counter: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  counterBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  counterBtnText: {
+    color: theme.colors.primaryDark,
+    fontSize: 18,
+    lineHeight: 20,
+    fontWeight: '600',
+  },
+  counterValue: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: theme.colors.text,
+    minWidth: 20,
+    textAlign: 'center',
+  },
+}))
