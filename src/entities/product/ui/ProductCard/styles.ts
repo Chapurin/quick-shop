@@ -27,7 +27,7 @@ export const styles = StyleSheet.create((theme) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  price: { color: theme.colors.text, fontWeight: '700' },
+  price: { height: 32, color: theme.colors.text, fontWeight: '700' },
   addBtn: {
     width: 32,
     height: 32,
