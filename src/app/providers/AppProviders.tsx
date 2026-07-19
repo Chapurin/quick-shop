@@ -8,6 +8,16 @@ import { paperLightTheme, paperDarkTheme } from '@shared/lib/theme'
 
 const queryClient = new QueryClient()
 
+type PaperSettings = NonNullable<React.ComponentProps<typeof PaperProvider>['settings']>
+
+const renderPaperIcon: NonNullable<PaperSettings['icon']> = (props) => (
+  <MaterialCommunityIcons
+    name={props.name}
+    color={props.color}
+    size={props.size}
+  />
+)
+
 export function AppProviders({ children }: Readonly<{ children: React.ReactNode }>) {
   const { rt } = useUnistyles()
   const paperTheme = rt.themeName === 'dark' ? paperDarkTheme : paperLightTheme
@@ -16,15 +26,7 @@ export function AppProviders({ children }: Readonly<{ children: React.ReactNode 
     <QueryClientProvider client={queryClient}>
       <PaperProvider
         theme={paperTheme}
-        settings={{
-          icon: (props) => (
-            <MaterialCommunityIcons
-              name={props.name}
-              color={props.color}
-              size={props.size}
-            />
-          ),
-        }}
+        settings={{ icon: renderPaperIcon }}
       >
         {children}
       </PaperProvider>

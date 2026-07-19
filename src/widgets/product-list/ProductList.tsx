@@ -38,6 +38,19 @@ export function ProductList() {
     [decrementItem, track]
   )
 
+  const renderProduct = useCallback(
+    ({ item }: { item: Product }) => (
+      <ProductCard
+        product={item}
+        quantity={getQuantity(item.id)}
+        onAdd={() => handleAdd(item)}
+        onIncrement={() => handleIncrement(item.id)}
+        onDecrement={() => handleDecrement(item.id)}
+      />
+    ),
+    [getQuantity, handleAdd, handleIncrement, handleDecrement]
+  )
+
   if (isLoading || !products) {
     return (
       <View style={styles.centered}>
@@ -51,15 +64,7 @@ export function ProductList() {
       <FlashList
         data={products}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <ProductCard
-            product={item}
-            quantity={getQuantity(item.id)}
-            onAdd={() => handleAdd(item)}
-            onIncrement={() => handleIncrement(item.id)}
-            onDecrement={() => handleDecrement(item.id)}
-          />
-        )}
+        renderItem={renderProduct}
         contentContainerStyle={styles.list}
       />
       <Snackbar
