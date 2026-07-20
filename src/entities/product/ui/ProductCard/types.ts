@@ -1,4 +1,4 @@
-import { Product } from '@shared/types'
+import { Product } from '../../model/types'
 
 export type ProductCardProps = Readonly<{
   product: Product

@@ -3,8 +3,8 @@ import { ScrollView, View } from 'react-native'
 import { Button, Text } from 'react-native-paper'
 import { useRouter } from 'expo-router'
 import { useCartStore, CartLineItem } from '@entities/cart'
+import type { CartItem } from '@entities/cart'
 import { useTrackCartChange } from '@features/track-analytics'
-import type { CartItem } from '@shared/types'
 import { styles } from './styles'
 
 export function CartList() {

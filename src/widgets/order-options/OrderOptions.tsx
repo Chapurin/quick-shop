@@ -1,10 +1,10 @@
 import React, { useCallback } from 'react'
 import { View, Pressable } from 'react-native'
 import { Checkbox, Text } from 'react-native-paper'
-import { ORDER_OPTIONS } from '@shared/api'
+import { ORDER_OPTIONS } from '@entities/order'
+import type { OrderOption } from '@entities/order'
 import { useCartStore } from '@entities/cart'
 import { useTrackCartChange } from '@features/track-analytics'
-import type { OrderOption } from '@shared/types'
 import { styles } from './styles'
 
 export function OrderOptions() {

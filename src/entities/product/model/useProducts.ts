@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { generateProducts } from '@shared/api'
+import { generateProducts } from '../api'
 
 const PRODUCTS = generateProducts(1000)
 

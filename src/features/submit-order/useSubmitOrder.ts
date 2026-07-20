@@ -1,9 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
-import { apiService } from '@shared/api'
-import { Order } from '@shared/types'
+import { submitOrder } from './api/submitOrder'
+import type { Order } from '@entities/order'
 
 export function useSubmitOrder() {
   return useMutation({
-    mutationFn: (order: Order) => apiService.submitOrder(order),
+    mutationFn: (order: Order) => submitOrder(order),
   })
 }

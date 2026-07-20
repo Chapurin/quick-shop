@@ -5,7 +5,6 @@ import { useCartStore } from '@entities/cart'
 import { OrderOptions } from '@widgets/order-options'
 import { useSubmitOrder } from '@features/submit-order'
 import { isOrderError } from '@shared/api'
-import { MIN_ORDER_AMOUNT } from '@shared/types'
 import { useRouter } from 'expo-router'
 import { styles } from './styles'
 
@@ -38,7 +37,7 @@ export function OrderPage() {
                 setErrorMsg(`Недостаточно товара: ${err.productName}`)
                 break
               case 'BELOW_MINIMUM':
-                setErrorMsg(`Минимальная сумма заказа ${MIN_ORDER_AMOUNT}₽ (нужно ещё ${MIN_ORDER_AMOUNT - err.current}₽)`)
+                setErrorMsg(`Минимальная сумма заказа ${err.minimum}₽ (нужно ещё ${err.minimum - err.current}₽)`)
                 break
             }
           } else {

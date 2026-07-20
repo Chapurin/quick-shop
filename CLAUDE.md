@@ -35,11 +35,14 @@ src/
           CatalogPage.tsx
           styles.ts
   widgets/          # композитные блоки (product-list, cart-list, cart-summary, category-filter, order-options)
-  features/         # бизнес-действия (submit-order, track-analytics)
-  entities/         # доменные модели + UI (product, cart)
+  features/         # бизнес-действия: submit-order (Order из entities/order), track-analytics (CartChangeAction/AnalyticsEvent — свои типы в model/, мок-отправка в api/)
+  entities/         # доменные модели + UI
+    product/          # Product, ProductUnit (model/), generateProducts + CATEGORIES (api/), ProductCard (ui/)
+    cart/             # CartItem (model/), useCartStore (model/), CartLineItem (ui/)
+    order/            # Order, OrderOption, OrderResult, MIN_ORDER_AMOUNT, ORDER_OPTIONS (model/) — без UI
   shared/
-    api/            # MockApiService, generateProducts, errors
-    types/          # общие TypeScript-типы
+    api/            # errors.ts (ServiceUnavailableError и т.п. — общие для нескольких фич, без доменных типов)
+    lib/            # theme/, async.ts (delay/randomBetween — общие для мок-реализаций фич)
     ui/             # кастомные компоненты через Unistyles (в т.ч. TabBarIcons — иконки для таб-навигации)
     lib/            # theme/ — единый источник цветов
 ```
@@ -173,10 +176,10 @@ Babel-плагин `react-native-unistyles/plugin` подключён в `babel.
 
 ## Моки и ошибки
 
-`MockApiService` в `shared/api/` имитирует бэкенд со случайными ошибками:
+Каждая фича мокает свой бэкенд-вызов сама, в собственном `api/` (случайные ошибки через `delay`/`randomBetween` из `shared/lib/async`):
 
-- `submitOrder` — 15% `ServiceUnavailableError`, 10% `InsufficientStockError`
-- `sendAnalyticsEvent` — 25% `ServiceUnavailableError`
+- `features/submit-order/api/submitOrder.ts` — 15% `ServiceUnavailableError`, 10% `InsufficientStockError`
+- `features/track-analytics/api/sendAnalyticsEvent.ts` — 25% `ServiceUnavailableError`
 
 Ошибки — классы с `readonly type` для discriminated union без `instanceof`:
 
@@ -189,14 +192,14 @@ type OrderError =
 
 ## Данные
 
-- `generateProducts(1000)` — детерминированная генерация в `shared/api/mockData.ts`
+- `generateProducts(1000)` — детерминированная генерация в `entities/product/api/mockProducts.ts`
 - Картинки: `https://picsum.photos/seed/{id}/200/200`
-- `ORDER_OPTIONS` — 4 фиксированные опции заказа
-- Минимальная сумма заказа: `MIN_ORDER_AMOUNT = 1000` (₽)
+- `ORDER_OPTIONS` — 4 фиксированные опции заказа, `entities/order`
+- Минимальная сумма заказа: `MIN_ORDER_AMOUNT = 1000` (₽), `entities/order`
 
 ## Ошибки — UX
 
-- **Аналитика:** Paper `Snackbar` (не блокирует UI, исчезает автоматически)
+- **Аналитика:** факт успеха/ошибки отправки события фиксируется в консоль-логах (`console.log`/`console.error` в `useTrackCartChange`), без UI-уведомления
 - **Ошибки заказа:** Paper `Dialog` с конкретным текстом и кнопкой действия
 - Каждый тип ошибки имеет свой текст — switch по `error.type`
 

@@ -1,12 +1,12 @@
 import { useCallback } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { apiService } from '@shared/api'
 import { useCartStore } from '@entities/cart'
-import type { AnalyticsEvent, CartChangeAction } from '@shared/types'
+import { sendAnalyticsEvent } from './api/sendAnalyticsEvent'
+import type { AnalyticsEvent, CartChangeAction } from './model/types'
 
 export function useTrackCartChange() {
   const mutation = useMutation({
-    mutationFn: (event: AnalyticsEvent) => apiService.sendAnalyticsEvent(event),
+    mutationFn: (event: AnalyticsEvent) => sendAnalyticsEvent(event),
     onSuccess: (_result, event) => {
       console.log('[analytics] событие отправлено:', event)
     },

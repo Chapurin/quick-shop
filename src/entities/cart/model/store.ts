@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { CartItem, Product } from '@shared/types'
+import type { Product } from '@entities/product'
+import { CartItem } from './types'
 
 interface CartState {
   items: CartItem[]

@@ -4,7 +4,7 @@ import { Searchbar } from 'react-native-paper'
 import { ProductList } from '@widgets/product-list'
 import { CartSummary } from '@widgets/cart-summary'
 import { CategoryFilter } from '@widgets/category-filter'
-import { CATEGORIES } from '@shared/api'
+import { CATEGORIES } from '@entities/product'
 import { styles } from './styles'
 
 export function CatalogPage() {

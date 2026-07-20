@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 import { Button, Text } from 'react-native-paper'
 import { useCartStore } from '@entities/cart'
-import { MIN_ORDER_AMOUNT } from '@shared/types'
+import { MIN_ORDER_AMOUNT } from '@entities/order'
 import { useRouter } from 'expo-router'
 import { styles } from './styles'
 

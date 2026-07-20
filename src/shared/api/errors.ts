@@ -1,5 +1,3 @@
-import { MIN_ORDER_AMOUNT } from '../types'
-
 export class ServiceUnavailableError extends Error {
   readonly type = 'SERVICE_UNAVAILABLE' as const
 
@@ -21,8 +19,8 @@ export class InsufficientStockError extends Error {
 export class BelowMinimumError extends Error {
   readonly type = 'BELOW_MINIMUM' as const
 
-  constructor(public readonly current: number) {
-    super(`Минимальная сумма заказа — ${MIN_ORDER_AMOUNT}₽. Сейчас: ${current}₽`)
+  constructor(public readonly current: number, public readonly minimum: number) {
+    super(`Минимальная сумма заказа — ${minimum}₽. Сейчас: ${current}₽`)
     this.name = 'BelowMinimumError'
   }
 }

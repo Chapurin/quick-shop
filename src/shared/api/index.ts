@@ -1,5 +1,3 @@
-export { apiService, MockApiService } from './MockApiService'
-export { generateProducts, ORDER_OPTIONS, CATEGORIES } from './mockData'
 export {
   BelowMinimumError,
   InsufficientStockError,

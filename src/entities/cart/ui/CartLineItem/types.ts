@@ -1,4 +1,4 @@
-import { CartItem } from '@shared/types'
+import { CartItem } from '../../model/types'
 
 export type CartLineItemProps = Readonly<{
   item: CartItem
