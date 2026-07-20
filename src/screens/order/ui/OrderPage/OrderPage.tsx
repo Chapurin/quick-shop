@@ -11,10 +11,10 @@ import { styles } from './styles'
 
 export function OrderPage() {
   const router = useRouter()
-  const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([])
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
   const items = useCartStore((s) => s.items)
+  const selectedOptionIds = useCartStore((s) => s.selectedOptionIds)
   const total = useCartStore((s) => s.total())
   const clearCart = useCartStore((s) => s.clearCart)
   const submitOrder = useSubmitOrder()
@@ -77,7 +77,7 @@ export function OrderPage() {
 
         <Divider style={styles.divider} />
 
-        <OrderOptions selectedIds={selectedOptionIds} onChange={setSelectedOptionIds} />
+        <OrderOptions />
       </ScrollView>
 
       <View style={styles.footer}>

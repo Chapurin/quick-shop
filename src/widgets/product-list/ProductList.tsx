@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo } from 'react'
 import { View } from 'react-native'
-import { ActivityIndicator, Snackbar, Text } from 'react-native-paper'
+import { ActivityIndicator, Text } from 'react-native-paper'
 import { FlashList } from '@shopify/flash-list'
 import { useProducts, ProductCard } from '@entities/product'
 import { useCartStore } from '@entities/cart'
-import { useTrackCart } from '@features/track-analytics'
+import { useTrackCartChange } from '@features/track-analytics'
 import { Product } from '@shared/types'
 import { styles } from './styles'
 import type { ProductListProps } from './types'
@@ -12,8 +12,7 @@ import type { ProductListProps } from './types'
 export function ProductList({ category, query }: ProductListProps) {
   const { data: products, isLoading } = useProducts()
   const { items, addItem, incrementItem, decrementItem } = useCartStore()
-  const trackCart = useTrackCart()
-  const [analyticsError, setAnalyticsError] = React.useState(false)
+  const track = useTrackCartChange()
 
   const filteredProducts = useMemo(() => {
     if (!products) return products
@@ -30,23 +29,43 @@ export function ProductList({ category, query }: ProductListProps) {
     [items]
   )
 
-  const track = useCallback(() => {
-    trackCart.mutate(items, { onError: () => setAnalyticsError(true) })
-  }, [items, trackCart])
-
   const handleAdd = useCallback(
-    (product: Product) => { addItem(product); track() },
+    (product: Product) => {
+      addItem(product)
+      track({ type: 'ITEM_ADDED', productId: product.id, productName: product.name })
+    },
     [addItem, track]
   )
 
   const handleIncrement = useCallback(
-    (productId: string) => { incrementItem(productId); track() },
-    [incrementItem, track]
+    (product: Product) => {
+      incrementItem(product.id)
+      track({
+        type: 'ITEM_INCREMENTED',
+        productId: product.id,
+        productName: product.name,
+        quantity: getQuantity(product.id) + 1,
+      })
+    },
+    [incrementItem, getQuantity, track]
   )
 
   const handleDecrement = useCallback(
-    (productId: string) => { decrementItem(productId); track() },
-    [decrementItem, track]
+    (product: Product) => {
+      decrementItem(product.id)
+      const remainingQuantity = getQuantity(product.id) - 1
+      if (remainingQuantity <= 0) {
+        track({ type: 'ITEM_REMOVED', productId: product.id, productName: product.name })
+      } else {
+        track({
+          type: 'ITEM_DECREMENTED',
+          productId: product.id,
+          productName: product.name,
+          quantity: remainingQuantity,
+        })
+      }
+    },
+    [decrementItem, getQuantity, track]
   )
 
   const renderProduct = useCallback(
@@ -55,8 +74,8 @@ export function ProductList({ category, query }: ProductListProps) {
         product={item}
         quantity={getQuantity(item.id)}
         onAdd={() => handleAdd(item)}
-        onIncrement={() => handleIncrement(item.id)}
-        onDecrement={() => handleDecrement(item.id)}
+        onIncrement={() => handleIncrement(item)}
+        onDecrement={() => handleDecrement(item)}
       />
     ),
     [getQuantity, handleAdd, handleIncrement, handleDecrement]
@@ -81,21 +100,11 @@ export function ProductList({ category, query }: ProductListProps) {
   }
 
   return (
-    <>
-      <FlashList
-        data={filteredProducts}
-        keyExtractor={(item) => item.id}
-        renderItem={renderProduct}
-        contentContainerStyle={styles.list}
-      />
-      <Snackbar
-        visible={analyticsError}
-        onDismiss={() => setAnalyticsError(false)}
-        duration={3000}
-        style={styles.snackbar}
-      >
-        Аналитика временно недоступна
-      </Snackbar>
-    </>
+    <FlashList
+      data={filteredProducts}
+      keyExtractor={(item) => item.id}
+      renderItem={renderProduct}
+      contentContainerStyle={styles.list}
+    />
   )
 }
