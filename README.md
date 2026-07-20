@@ -19,7 +19,8 @@
 
 - Каталог на 1000+ товаров с поиском по названию и фильтром по категориям
 - Корзина: изменение количества, удаление товара, минимальная сумма заказа
-- Оформление заказа с параметрами доставки и обработкой ошибок бэкенда (недоступность сервиса, недостаточно товара, заказ ниже минимума)
+- Оформление заказа с параметрами доставки, экраном подтверждения (товары/опции/сумма) и обработкой ошибок бэкенда (недоступность сервиса, недостаточно товара, заказ ниже минимума)
+- Аналитика: событие на каждое изменение корзины/опций (полный перечень товаров и опций), факт успеха/неудачи отправки фиксируется в консоль-логах
 - Тёмная тема — следует системным настройкам устройства
 
 ## Требования
@@ -77,13 +78,17 @@ src/
     router/          # файлы-маршруты Expo Router (корень зафиксирован в app.json)
   screens/          # экраны: catalog, cart, order, order-success, profile
   widgets/          # композитные блоки: product-list, cart-list, cart-summary, category-filter, order-options
-  features/         # бизнес-действия: submit-order, track-analytics
-  entities/         # доменные модели + UI: product, cart
+  features/         # бизнес-действия, каждая со своим мок-эндпоинтом в api/
+    submit-order/     # useSubmitOrder + api/submitOrder.ts
+    track-analytics/    # useTrackCartChange + api/sendAnalyticsEvent.ts + model/ (AnalyticsEvent, CartChangeAction)
+  entities/         # доменные модели + UI
+    product/          # Product, ProductUnit (model/), generateProducts + CATEGORIES (api/), ProductCard (ui/)
+    cart/             # CartItem (model/), useCartStore, CartLineItem (ui/)
+    order/            # Order, OrderOption, OrderResult, MIN_ORDER_AMOUNT, ORDER_OPTIONS — без UI
   shared/
-    api/            # MockApiService, generateProducts, ошибки бэкенда
-    types/          # общие TypeScript-типы
-    ui/             # кастомные компоненты через Unistyles
-    lib/            # theme/ — единый источник цветов
+    api/            # errors.ts — общие для нескольких фич ошибки бэкенда (ServiceUnavailableError и т.п.)
+    ui/             # кастомные компоненты через Unistyles (в т.ч. TabBarIcons — иконки табов)
+    lib/            # theme/ — единый источник цветов, async.ts — delay/randomBetween для мок-задержек
 ```
 
 Полное описание архитектуры, правил импортов и структуры компонента — в [`CLAUDE.md`](./CLAUDE.md).
